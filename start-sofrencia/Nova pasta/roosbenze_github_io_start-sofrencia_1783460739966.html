@@ -1,0 +1,217 @@
+<html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start sofrência</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <div id="app">
+        <!-- Tela inicial - Seleção do dia -->
+        <div id="home-screen" class="screen active">
+            <header class="app-header">
+                <h1 class="app-title">Start sofrência</h1>
+                <p class="app-subtitle">Treino Semanal - Hipertrofia e Força</p>
+                <p class="app-duration">45-55 minutos por sessão</p>
+            </header>
+            
+            <main class="day-selection">
+                <h2>Selecione o treino do dia:</h2>
+                <div class="day-buttons">
+                    <button class="day-btn" data-day="segunda" data-manus_clickable="true" data-manus_click_id="1">
+                        <span class="day-name">SEGUNDA-FEIRA</span>
+                        <span class="day-group">Costas e Lombar</span>
+                    </button>
+                    <button class="day-btn" data-day="terca" data-manus_clickable="true" data-manus_click_id="2">
+                        <span class="day-name">TERÇA-FEIRA</span>
+                        <span class="day-group">Peito e Panturrilha</span>
+                    </button>
+                    <button class="day-btn" data-day="quarta" data-manus_clickable="true" data-manus_click_id="3">
+                        <span class="day-name">QUARTA-FEIRA</span>
+                        <span class="day-group">Pernas (Quadríceps e Glúteos)</span>
+                    </button>
+                    <button class="day-btn" data-day="quinta" data-manus_clickable="true" data-manus_click_id="4">
+                        <span class="day-name">QUINTA-FEIRA</span>
+                        <span class="day-group">Ombros</span>
+                    </button>
+                    <button class="day-btn" data-day="sexta" data-manus_clickable="true" data-manus_click_id="5">
+                        <span class="day-name">SEXTA-FEIRA</span>
+                        <span class="day-group">Pernas (Posterior e Glúteos)</span>
+                    </button>
+                    <button class="day-btn" data-day="sabado" data-manus_clickable="true" data-manus_click_id="6">
+                        <span class="day-name">SÁBADO</span>
+                        <span class="day-group">Abdômen e Core</span>
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Tela de treino -->
+        <div id="workout-screen" class="screen">
+            <header class="workout-header">
+                <button id="back-btn" class="back-btn">← Voltar</button>
+                <div class="workout-info">
+                    <h2 id="workout-title">SEGUNDA-FEIRA</h2>
+                    <p id="workout-group">Costas e Lombar</p>
+                </div>
+            </header>
+
+            <main class="workout-content">
+                <!-- Aquecimento -->
+                <section id="warmup-section" class="workout-section">
+                    <h3>Aquecimento (<span id="warmup-duration">5 min</span>)</h3>
+                    <ul id="warmup-list" class="warmup-exercises"><li>Puxada alta leve</li><li>Mobilidade de coluna</li></ul>
+                </section>
+
+                <!-- Treino Principal -->
+                <section class="workout-section">
+                    <h3>Treino Principal</h3>
+                    <div id="exercises-container" class="exercises-container"><div class="exercise-item">
+                <div class="exercise-header">
+                    <div class="exercise-name">Puxada frontal</div>
+                    <div class="exercise-info">
+                        4x8-10 | Descanso: 90s
+                        
+                    </div>
+                </div>
+                <div class="series-container" data-exercise="0">
+                    <button class="series-btn" data-exercise="0" data-series="1">Série 1</button><button class="series-btn" data-exercise="0" data-series="2">Série 2</button><button class="series-btn" data-exercise="0" data-series="3">Série 3</button><button class="series-btn" data-exercise="0" data-series="4">Série 4</button>
+                </div>
+            </div><div class="exercise-item">
+                <div class="exercise-header">
+                    <div class="exercise-name">Remada curvada com barra</div>
+                    <div class="exercise-info">
+                        4x10-12 | Descanso: 75s
+                        
+                    </div>
+                </div>
+                <div class="series-container" data-exercise="1">
+                    <button class="series-btn" data-exercise="1" data-series="1">Série 1</button><button class="series-btn" data-exercise="1" data-series="2">Série 2</button><button class="series-btn" data-exercise="1" data-series="3">Série 3</button><button class="series-btn" data-exercise="1" data-series="4">Série 4</button>
+                </div>
+            </div><div class="exercise-item">
+                <div class="exercise-header">
+                    <div class="exercise-name">Remada unilateral com halter</div>
+                    <div class="exercise-info">
+                        3x12 cada braço | Descanso: 60s
+                        
+                    </div>
+                </div>
+                <div class="series-container" data-exercise="2">
+                    <button class="series-btn" data-exercise="2" data-series="1">Série 1</button><button class="series-btn" data-exercise="2" data-series="2">Série 2</button><button class="series-btn" data-exercise="2" data-series="3">Série 3</button>
+                </div>
+            </div><div class="exercise-item">
+                <div class="exercise-header">
+                    <div class="exercise-name">Puxada triângulo</div>
+                    <div class="exercise-info">
+                        3x10-12 | Descanso: 75s
+                        
+                    </div>
+                </div>
+                <div class="series-container" data-exercise="3">
+                    <button class="series-btn" data-exercise="3" data-series="1">Série 1</button><button class="series-btn" data-exercise="3" data-series="2">Série 2</button><button class="series-btn" data-exercise="3" data-series="3">Série 3</button>
+                </div>
+            </div><div class="exercise-item">
+                <div class="exercise-header">
+                    <div class="exercise-name">Remada baixa</div>
+                    <div class="exercise-info">
+                        3x12-15 | Descanso: 60s
+                        
+                    </div>
+                </div>
+                <div class="series-container" data-exercise="4">
+                    <button class="series-btn" data-exercise="4" data-series="1">Série 1</button><button class="series-btn" data-exercise="4" data-series="2">Série 2</button><button class="series-btn" data-exercise="4" data-series="3">Série 3</button>
+                </div>
+            </div><div class="exercise-item">
+                <div class="exercise-header">
+                    <div class="exercise-name">Pullover</div>
+                    <div class="exercise-info">
+                        3x12-15 | Descanso: 60s
+                        
+                    </div>
+                </div>
+                <div class="series-container" data-exercise="5">
+                    <button class="series-btn" data-exercise="5" data-series="1">Série 1</button><button class="series-btn" data-exercise="5" data-series="2">Série 2</button><button class="series-btn" data-exercise="5" data-series="3">Série 3</button>
+                </div>
+            </div><div class="exercise-item">
+                <div class="exercise-header">
+                    <div class="exercise-name">Bom dia</div>
+                    <div class="exercise-info">
+                        3x12-15 | Descanso: 60s
+                        <div class="exercise-group">Lombar</div>
+                    </div>
+                </div>
+                <div class="series-container" data-exercise="6">
+                    <button class="series-btn" data-exercise="6" data-series="1">Série 1</button><button class="series-btn" data-exercise="6" data-series="2">Série 2</button><button class="series-btn" data-exercise="6" data-series="3">Série 3</button>
+                </div>
+            </div><div class="exercise-item">
+                <div class="exercise-header">
+                    <div class="exercise-name">Hiperextensão</div>
+                    <div class="exercise-info">
+                        3x15-20 | Descanso: 45s
+                        <div class="exercise-group">Lombar</div>
+                    </div>
+                </div>
+                <div class="series-container" data-exercise="7">
+                    <button class="series-btn" data-exercise="7" data-series="1">Série 1</button><button class="series-btn" data-exercise="7" data-series="2">Série 2</button><button class="series-btn" data-exercise="7" data-series="3">Série 3</button>
+                </div>
+            </div></div>
+                </section>
+
+                <!-- Botão finalizar treino -->
+                <button id="finish-workout-btn" class="finish-btn hidden">Finalizar Treino</button>
+            </main>
+        </div>
+
+        <!-- Tela de resumo -->
+        <div id="summary-screen" class="screen">
+            <header class="summary-header">
+                <h2>Start sofrência - Resumo do Treino</h2>
+            </header>
+            
+            <main class="summary-content">
+                <div class="summary-info">
+                    <p><strong>Data:</strong> <span id="summary-date"></span></p>
+                    <p><strong>Treino Realizado:</strong> <span id="summary-workout"></span></p>
+                </div>
+                
+                <div class="summary-exercises">
+                    <h3>Exercícios Concluídos:</h3>
+                    <ul id="summary-list"></ul>
+                </div>
+                
+                <div class="summary-stats">
+                    <p><strong>Total de Séries do Dia:</strong> <span id="total-series"></span></p>
+                    <p><strong>Tempo Total de Treino (Estimado):</strong> <span id="total-time"></span></p>
+                </div>
+                
+                <p class="summary-message">Bom trabalho! Treino concluído com sucesso.</p>
+                
+                <div class="summary-actions">
+                    <button id="new-workout-btn" class="action-btn">Novo Treino</button>
+                    <button id="share-btn" class="action-btn secondary">Compartilhar</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Timer de descanso -->
+        <div id="rest-timer" class="rest-timer hidden">
+            <div class="timer-content">
+                <h3>Descanso</h3>
+                <div class="timer-display">
+                    <span id="timer-minutes">00</span>:<span id="timer-seconds">00</span>
+                </div>
+                <button id="skip-rest-btn" class="skip-btn">Pular Descanso</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+
+
+
+</body></html>

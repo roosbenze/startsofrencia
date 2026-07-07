@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start sofrência</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <div id="app">
+        <!-- Tela de seleção de tipo de treino -->
+        <div id="training-type-screen" class="screen active">
+            <header class="app-header">
+                <h1 class="app-title">Start sofrência</h1>
+                <p class="app-subtitle">Escolha seu tipo de treino</p>
+            </header>
+            
+            <main class="training-type-selection">
+                <h2>Qual é o seu objetivo?</h2>
+                <div class="training-type-buttons">
+                    <button class="training-type-btn" data-type="masculino">
+                        <span class="type-title">💪 Treino Masculino</span>
+                        <span class="type-description">Hipertrofia e Força</span>
+                    </button>
+                    <button class="training-type-btn" data-type="feminino">
+                        <span class="type-title">🔥 Treino Feminino</span>
+                        <span class="type-description">Emagrecimento e Fortalecimento</span>
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Tela inicial - Seleção do dia -->
+        <div id="home-screen" class="screen">
+            <header class="app-header">
+                <button id="back-to-type-btn" class="back-type-btn">← Mudar Tipo</button>
+                <h1 class="app-title">Start sofrência</h1>
+                <p id="app-subtitle" class="app-subtitle">Treino Semanal - Hipertrofia e Força</p>
+                <p class="app-duration">45-55 minutos por sessão</p>
+            </header>
+            
+            <main class="day-selection">
+                <h2>Selecione o treino do dia:</h2>
+                <div class="day-buttons">
+                    <button class="day-btn" data-day="segunda">
+                        <span class="day-name">SEGUNDA-FEIRA</span>
+                        <span class="day-group">Inferior / Costas</span>
+                    </button>
+                    <button class="day-btn" data-day="terca">
+                        <span class="day-name">TERÇA-FEIRA</span>
+                        <span class="day-group">Superior / Peito</span>
+                    </button>
+                    <button class="day-btn" data-day="quarta">
+                        <span class="day-name">QUARTA-FEIRA</span>
+                        <span class="day-group">Pernas / Quadríceps</span>
+                    </button>
+                    <button class="day-btn" data-day="quinta">
+                        <span class="day-name">QUINTA-FEIRA</span>
+                        <span class="day-group">Ombros / Peito</span>
+                    </button>
+                    <button class="day-btn" data-day="sexta">
+                        <span class="day-name">SEXTA-FEIRA</span>
+                        <span class="day-group">Pernas / Abdômen</span>
+                    </button>
+                    <button class="day-btn" data-day="sabado">
+                        <span class="day-name">SÁBADO</span>
+                        <span class="day-group">Abdômen / Core</span>
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Tela de treino -->
+        <div id="workout-screen" class="screen">
+            <header class="workout-header">
+                <button id="back-btn" class="back-btn">← Voltar</button>
+                <div class="workout-info">
+                    <h2 id="workout-title"></h2>
+                    <p id="workout-group"></p>
+                </div>
+            </header>
+
+            <main class="workout-content">
+                <!-- Cardio (treino feminino) -->
+                <section id="cardio-section" class="workout-section hidden">
+                    <h3>🏃 Cardio (<span id="cardio-duration"></span>)</h3>
+                    <p id="cardio-exercise" class="cardio-exercise"></p>
+                </section>
+
+                <!-- Aquecimento -->
+                <section id="warmup-section" class="workout-section">
+                    <h3>Aquecimento (<span id="warmup-duration"></span>)</h3>
+                    <ul id="warmup-list" class="warmup-exercises"></ul>
+                </section>
+
+                <!-- Treino Principal -->
+                <section class="workout-section">
+                    <h3>Treino Principal</h3>
+                    <div id="exercises-container" class="exercises-container"></div>
+                </section>
+
+                <!-- Botão finalizar treino -->
+                <button id="finish-workout-btn" class="finish-btn hidden">Finalizar Treino</button>
+            </main>
+        </div>
+
+        <!-- Tela de resumo -->
+        <div id="summary-screen" class="screen">
+            <header class="summary-header">
+                <h2>Start sofrência - Resumo do Treino</h2>
+            </header>
+            
+            <main class="summary-content">
+                <div class="summary-info">
+                    <p><strong>Data:</strong> <span id="summary-date"></span></p>
+                    <p><strong>Treino Realizado:</strong> <span id="summary-workout"></span></p>
+                </div>
+                
+                <div class="summary-exercises">
+                    <h3>Exercícios Concluídos:</h3>
+                    <ul id="summary-list"></ul>
+                </div>
+                
+                <div class="summary-stats">
+                    <p><strong>Total de Séries do Dia:</strong> <span id="total-series"></span></p>
+                    <p><strong>Tempo Total de Treino (Estimado):</strong> <span id="total-time"></span></p>
+                </div>
+                
+                <p class="summary-message">Bom trabalho! Treino concluído com sucesso.</p>
+                
+                <div class="summary-actions">
+                    <button id="new-workout-btn" class="action-btn">Novo Treino</button>
+                    <button id="share-btn" class="action-btn secondary">Compartilhar</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Timer de descanso -->
+        <div id="rest-timer" class="rest-timer hidden">
+            <div class="timer-content">
+                <h3>Descanso</h3>
+                <div class="timer-display">
+                    <span id="timer-minutes">00</span>:<span id="timer-seconds">00</span>
+                </div>
+                <button id="skip-rest-btn" class="skip-btn">Pular Descanso</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
