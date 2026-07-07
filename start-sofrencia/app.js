@@ -2,6 +2,7 @@
 class StartSofrencia {
     constructor() {
         this.currentWorkout = null;
+        this.currentTrainingType = 'masculino'; // 'masculino' ou 'feminino'
         this.completedSeries = new Map();
         this.restTimer = null;
         this.restTimeRemaining = 0;
@@ -17,11 +18,19 @@ class StartSofrencia {
             navigator.serviceWorker.register('sw.js').catch(console.error);
         }
         
-        // Mostrar tela inicial
-        this.showScreen('home-screen');
+        // Mostrar tela de seleção de tipo de treino
+        this.showScreen('training-type-screen');
     }
 
     bindEvents() {
+        // Botões de seleção de tipo de treino
+        document.querySelectorAll('.training-type-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const type = e.currentTarget.dataset.type;
+                this.selectTrainingType(type);
+            });
+        });
+
         // Botões de seleção de dia
         document.querySelectorAll('.day-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
@@ -36,6 +45,12 @@ class StartSofrencia {
             this.resetWorkout();
         });
 
+        // Botão voltar para seleção de tipo
+        document.getElementById('back-to-type-btn').addEventListener('click', () => {
+            this.showScreen('training-type-screen');
+            this.resetWorkout();
+        });
+
         // Botão finalizar treino
         document.getElementById('finish-workout-btn').addEventListener('click', () => {
             this.showSummary();
@@ -43,7 +58,7 @@ class StartSofrencia {
 
         // Botão novo treino
         document.getElementById('new-workout-btn').addEventListener('click', () => {
-            this.showScreen('home-screen');
+            this.showScreen('training-type-screen');
             this.resetWorkout();
         });
 
@@ -58,6 +73,17 @@ class StartSofrencia {
         });
     }
 
+    selectTrainingType(type) {
+        this.currentTrainingType = type;
+        this.showScreen('home-screen');
+        
+        // Atualizar o título da tela inicial
+        const subtitle = type === 'masculino' 
+            ? 'Treino Semanal - Hipertrofia e Força'
+            : 'Emagrecimento e Fortalecimento';
+        document.getElementById('app-subtitle').textContent = subtitle;
+    }
+
     showScreen(screenId) {
         document.querySelectorAll('.screen').forEach(screen => {
             screen.classList.remove('active');
@@ -66,13 +92,23 @@ class StartSofrencia {
     }
 
     loadWorkout(day) {
-        this.currentWorkout = treinoData.dias[day];
+        const treinoType = treinoData[this.currentTrainingType];
+        this.currentWorkout = treinoType.dias[day];
         this.completedSeries.clear();
         this.workoutStartTime = new Date();
         
         // Atualizar cabeçalho
         document.getElementById('workout-title').textContent = this.currentWorkout.nome;
         document.getElementById('workout-group').textContent = this.currentWorkout.grupo;
+        
+        // Mostrar cardio se existir (treino feminino)
+        if (this.currentWorkout.cardio) {
+            document.getElementById('cardio-section').classList.remove('hidden');
+            document.getElementById('cardio-duration').textContent = this.currentWorkout.cardio.duracao;
+            document.getElementById('cardio-exercise').textContent = this.currentWorkout.cardio.exercicio;
+        } else {
+            document.getElementById('cardio-section').classList.add('hidden');
+        }
         
         // Carregar aquecimento
         document.getElementById('warmup-duration').textContent = this.currentWorkout.aquecimento.duracao;
@@ -156,9 +192,16 @@ class StartSofrencia {
     }
 
     startRestTimer(seconds) {
+        // Limpar timer anterior se existir
+        if (this.restTimer) {
+            clearInterval(this.restTimer);
+            this.restTimer = null;
+        }
+        
         this.restTimeRemaining = seconds;
         this.showRestTimer();
         
+        // CORREÇÃO: Usar 1000ms para contar 1 segundo corretamente
         this.restTimer = setInterval(() => {
             this.restTimeRemaining--;
             this.updateRestTimerDisplay();
@@ -168,7 +211,7 @@ class StartSofrencia {
                 this.playNotificationSound();
                 this.vibrate();
             }
-        }, 1000);
+        }, 1000); // 1000 milissegundos = 1 segundo
     }
 
     stopRestTimer() {
@@ -329,4 +372,3 @@ class StartSofrencia {
 document.addEventListener('DOMContentLoaded', () => {
     new StartSofrencia();
 });
-

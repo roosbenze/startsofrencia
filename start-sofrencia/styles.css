@@ -507,3 +507,106 @@ body {
     animation: vibrate 0.3s ease-in-out;
 }
 
+
+/* Tela de seleção de tipo de treino */
+.training-type-selection h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #ffffff;
+    font-size: 1.3rem;
+}
+
+.training-type-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.training-type-btn {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border: 2px solid #333333;
+    border-radius: 12px;
+    padding: 30px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.training-type-btn:hover, .training-type-btn:active {
+    background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+    border-color: #ff6b35;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.type-title {
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.type-description {
+    font-size: 0.95rem;
+    color: #cccccc;
+}
+
+.training-type-btn:hover .type-description {
+    color: #ffffff;
+}
+
+/* Botão voltar para tipo de treino */
+.back-type-btn {
+    background: #333333;
+    border: none;
+    color: #ffffff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    margin-bottom: 15px;
+}
+
+.back-type-btn:hover {
+    background: #555555;
+}
+
+/* Seção de cardio */
+#cardio-section {
+    background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+#cardio-section h3 {
+    color: #ffffff;
+    border: none;
+    margin-bottom: 10px;
+}
+
+.cardio-exercise {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Responsividade para tipo de treino */
+@media (max-width: 480px) {
+    .training-type-btn {
+        padding: 20px;
+    }
+    
+    .type-title {
+        font-size: 1.1rem;
+    }
+    
+    .type-description {
+        font-size: 0.9rem;
+    }
+}
